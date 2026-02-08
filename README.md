@@ -1,70 +1,237 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Financial Indicators – Company Health Analysis Application
 
-## Available Scripts
+Financial Indicators is a full-stack financial analytics application that evaluates public company fundamentals to surface strengths, risks and behavioral trends across Balance Sheets, Income Statements and Cash Flow Statements.
 
-In the project directory, you can run:
+The system transforms raw financial statement data into interpretable insights, combining trend analysis, financial ratios and rule-based heuristics to highlight **positive indicators** and **red flags** that support exploratory investment and risk assessment workflows.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Table of Contents
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- [Features](#features)
+- [Application Overview](#application-overview)
+- [Analytics & Insights](#analytics--insights)
+- [System Architecture](#system-architecture)
+- [Repository Structure](#repository-structure)
+- [Setup & Local Development](#setup--local-development)
+- [Technology Stack](#technology-stack)
+- [Contributions](#contributions)
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Features
 
-### `npm run build`
+- Ticker-Based Company Search (AAPL, TSLA, NVDA, etc.)
+- Interactive Financial Trend Charts (multi-year)
+- Balance Sheet, Income Statement & Cash Flow Views
+- Metric-Level Drilldowns (assets, liabilities, equity)
+- Automated Positive Indicator Detection
+- Rule-Based Red Flag Identification
+- Dark-Themed Analyst-Friendly UI
+- Modular Backend Services for Analytics Logic
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Application Overview
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+#### Landing Page – Company Search
 
-### `npm run eject`
+![Home](readme_images/1_home.png)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Users begin by searching for a company ticker symbol. The system fetches structured financial data and presents an overview of the firm along with access to detailed analytics.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+#### Company Overview & Navigation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+![Overview](readme_images/2_overview.png)
 
-## Learn More
+The interface provides quick navigation between:
+- Balance Sheet
+- Income Statement
+- Statement of Cash Flows  
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Each section supports interactive metric selection and historical trend analysis.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+### Analytics & Insights
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+#### Balance Sheet Trend
 
-### Analyzing the Bundle Size
+![Balance Sheet](readme_images/3_balance_sheet.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Users can explore trends across:
 
-### Making a Progressive Web App
+- Assets
+- Liabilities
+- Equity  
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+with granular metrics such as:
 
-### Advanced Configuration
+- Cash & Cash Equivalents
+- Net Receivables
+- Inventory
+- Property, Plant & Equipment
+- Total Assets
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+#### Positive Indicators Panel
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+![Positive Indicators](readme_images/4_positive_indicators.png)
 
-### `npm run build` fails to minify
+The panel highlights financial strengths such as:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Increasing Free Cash Flow
+- Improving Return on Assets (ROA) and Return on Equity (ROE)
+- Expanding Profit Margins
+- Improved operational efficiency
+- Strengthening cash reserves  
+
+These indicators are derived using rule-based comparisons across fiscal periods.
+
+---
+
+#### Red Flags Panel
+
+![Red Flags](readme_images/5_red_flags.png)
+
+Potential risks are flagged when thresholds are crossed, including:
+
+- Rising debt-to-equity ratios
+- Increasing Days Sales Outstanding (DSO)
+- Inventory buildup relative to sales
+- Growth in short-term debt
+- Deterioration in working capital efficiency  
+
+The goal is early risk visibility, not prediction.
+
+---
+
+### System Architecture
+
+```
+React Frontend
+     |
+     | REST API
+     v
+Flask Backend
+ ├── Controllers & Services
+ ├── Analytics Logic
+ │    ├── Positive Indicators
+ │    └── Red Flags
+ ├── SQLite Database
+ └── External Financial Data API
+      (Financial Modeling Prep)
+```
+
+The architecture separates **presentation**, **business logic** and **data access**, allowing analytics rules to evolve independently of the UI.
+
+#### Repository Structure
+
+```
+financial-indicators/
+│
+├── backend/
+│   ├── app/
+│   │   ├── analysis_service.py
+│   │   ├── financial_controller.py
+│   │   ├── financial_service.py
+│   │   ├── positive_indicators_service.py
+│   │   ├── redflags_service.py
+│   │   ├── db.py
+│   │   └── models.py
+│   │
+│   ├── instance/
+│   │   └── lh7.db
+│   │
+│   ├── run.py
+│   ├── requirements.txt
+│   └── runtime.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── package-lock.json
+│
+├── readme_images/
+│   └── *.png
+│
+├── docker-compose.yml
+├── Dockerfile
+├── docker_setup.md
+└── README.md
+```
+
+### Setup & Local Development
+
+#### Prerequisites
+
+-   Python 3.12.6
+-   Node.js v20.17.0
+-   npm 10.8.2
+-   Financial Modeling Prep API key
+    
+----------
+
+#### Backend (Flask)
+
+```
+cd backend
+python -m venv venv
+source venv/bin/activate        # macOS
+# venv\Scripts\activate         # Windows
+pip install -r requirements.txt
+python run.py
+```
+
+Backend runs at:
+
+```
+http://127.0.0.1:5000
+```
+
+----------
+
+#### Frontend (React)
+
+```
+cd frontend
+npm install
+npm start
+```
+
+Frontend runs at:
+
+```
+http://localhost:3000
+```
+### Technology Stack
+
+**Frontend**
+
+-   React
+-   JavaScript (ES6+)
+-   Chart.js
+-   CSS (Dark UI)
+    
+
+**Backend**
+
+-   Python
+-   Flask
+-   SQLite
+-   REST APIs
+    
+
+**Data Source**
+
+-   Financial Modeling Prep API
+
+### Contributions
+
+This project was developed collaboratively as part of a graduate capstone initiative. 
+It incorporates the ideas, analysis and development efforts of Athul Vinod, Harikrishnan Nair, Komal Vashistha and Qianqian Kong.
